@@ -2,9 +2,9 @@
 
 An image-to-ASCII-art command-line tool in **Scala**, designed around **object-oriented principles** and classic **GoF design patterns** (**Decorator**, **Command**, **Strategy**), with **76 ScalaTest unit tests**.
 
-> Czech Technical University in Prague (FIT) · BI-OOP Object-Oriented Programming · Exchange semester, Fall 2023 · Solo project
+The BI-OOP course was based on *Programming in Scala* (Odersky, Spoon & Venners), *Effective Java* (Joshua Bloch) and *Design Patterns: Elements of Reusable Object-Oriented Software* (Gamma, Helm, Johnson & Vlissides, the "Gang of Four").
 
-The course was based on *Programming in Scala* (Odersky, Spoon & Venners), *Effective Java* (Joshua Bloch) and *Design Patterns: Elements of Reusable Object-Oriented Software* (Gamma, Helm, Johnson & Vlissides, the "Gang of Four").
+> Czech Technical University in Prague (FIT) · BI-OOP Object-Oriented Programming · Exchange semester, Fall 2023 · Solo project
 
 <p align="center"><img src="docs/demo.gif" width="760" alt="Terminal demo: the same 90×30 test image (a sphere next to the word OOP) converted three times — with the default Bourke table, then flipped, inverted and rendered with the Spycher table, then darkened and rendered with a custom four-character table"></p>
 
