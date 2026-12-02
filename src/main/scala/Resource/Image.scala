@@ -30,7 +30,7 @@ class Image(arr: Array[Array[Int]]) extends Resource {
 
     def getPixel(x: Int, y: Int): Try[Int] = Try {
 
-        isPixelInRange(x, y)
+        isPixelInRange(x, y).get
         _data(x)(y)
     }
 
@@ -42,7 +42,7 @@ class Image(arr: Array[Array[Int]]) extends Resource {
 
     def setPixel(x: Int, y: Int, p: Int): Try[Unit] = Try {
 
-        isPixelInRange(x, y)
+        isPixelInRange(x, y).get
         _data(x)(y) = p
     }
 
