@@ -4,6 +4,10 @@ An image-to-ASCII-art command-line tool in **Scala**, designed around **object-o
 
 > Czech Technical University in Prague (FIT) · BI-OOP Object-Oriented Programming · Exchange semester, Fall 2023 · Solo project
 
+The course was based on *Programming in Scala* (Odersky, Spoon & Venners), *Effective Java* (Joshua Bloch) and *Design Patterns: Elements of Reusable Object-Oriented Software* (Gamma, Helm, Johnson & Vlissides, the "Gang of Four").
+
+<p align="center"><img src="docs/demo.gif" width="760" alt="Terminal demo: the same 90×30 test image (a sphere next to the word OOP) converted three times — with the default Bourke table, then flipped, inverted and rendered with the Spycher table, then darkened and rendered with a custom four-character table"></p>
+
 ## Overview
 
 The program loads an image (or generates a random one), applies a chain of filters, converts every pixel to a character through a lookup table, and prints the result or writes it to a file:
@@ -16,16 +20,6 @@ input  ──►  filters  ──►  ASCII conversion  ──►  output
 ```
 
 Each command-line option becomes a **command object**. The commands are sorted by stage, then executed one after the other. Filters run in the order they were given.
-
-## Course background
-
-BI-OOP was built on three books. This is where each one shows in the code:
-
-| Book | In this project |
-|---|---|
-| *Programming in Scala*, Odersky, Spoon & Venners | Traits as interfaces (`LookupTable`, `Resource`), generic traits (`ResourceLoader[T]`, `ASCIIConverter[T]`), singleton `object`s (`ImageLoader`, `LookupTableFactory`, `ASCIISaver`), pattern matching on argument pairs (`case Seq("--flip", axis)`) and on operation types, and error handling with `Try`. |
-| *Effective Java*, Joshua Bloch | Static factory method (Item 1: `LookupTableFactory.getLookupTable`), defensive copies (Item 50: `Image.data` returns a copy of the pixel array), referring to objects by their interfaces (Item 64: the converter only knows the `LookupTable` trait), standard exceptions (Item 72: `IllegalArgumentException`, `UnsupportedOperationException`, `IndexOutOfBoundsException`, …). |
-| *Design Patterns*, Gamma, Helm, Johnson & Vlissides (GoF) | **Decorator**, **Command** and **Strategy**, detailed below. |
 
 ## Design patterns
 
@@ -95,17 +89,6 @@ java -jar target/scala-2.13/ASCIIArt-assembly-1.0.0.jar --image-random --invert 
 | `--table <bourkes\|spycher>` / `--custom-table <chars>` | Lookup table, from darkest to lightest character (default: `bourkes`) |
 | `--output-console`, `--output-file <path>` | Outputs (both can be used at once) |
 
-## Tests
-
-```bash
-sbt test                                   # 76 tests
-sbt clean coverage test coverageReport     # coverage report in target/scala-2.13/scoverage-report/
-```
-
-The suite covers every filter, lookup table, operation, the loader, the saver and the command-line parser, with **89 % statement** and **83 % branch** coverage (scoverage). GitHub Actions runs the tests and the coverage report on every push.
-
-The first commit is the project as it was submitted. The following commits only make the test suite run with sbt outside of Windows/IntelliJ and fix an ignored bounds check.
-
 ## Repository structure
 
 ```
@@ -118,6 +101,7 @@ The first commit is the project as it was submitted. The following commits only 
 │   ├── scala/                    ScalaTest suites, same layout as main
 │   └── resources/                sample images
 ├── build.sbt, project/           sbt build (sbt-assembly, sbt-scoverage)
+├── docs/                         demo GIF and its input image
 └── .github/workflows/ci.yml      tests + coverage on GitHub Actions
 ```
 
