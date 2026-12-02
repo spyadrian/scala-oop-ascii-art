@@ -17,7 +17,7 @@ class ASCIISaverTest extends AnyFunSuiteLike {
         val ascii = new StringBuilder(DATA_STRING)
 
         Console.withOut(stream) { ASCIISaver.printASCII(ascii) }
-        assert(stream.toString == (DATA_STRING + "\r\n"))
+        assert(stream.toString == (DATA_STRING + System.lineSeparator))
     }
 
     test("Saving Ascii") {

@@ -17,7 +17,7 @@ class PrintOutputOperationTest extends AnyFunSuiteLike {
             assert(tryOp.isSuccess)
         }
 
-        assert(stream.toString == (DATA_STRING + "\r\n"))
+        assert(stream.toString == (DATA_STRING + System.lineSeparator))
     }
 
 }
