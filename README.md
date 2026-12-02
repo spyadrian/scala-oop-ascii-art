@@ -6,7 +6,7 @@ The BI-OOP course was based on *Programming in Scala* (Odersky, Spoon & Venners)
 
 > Czech Technical University in Prague (FIT) · BI-OOP Object-Oriented Programming · Exchange semester, Fall 2023 · Solo project
 
-<p align="center"><img src="docs/demo.gif" width="760" alt="Terminal demo: the same 90×30 test image (a sphere next to the word OOP) converted three times — with the default Bourke table, then flipped, inverted and rendered with the Spycher table, then darkened and rendered with a custom four-character table"></p>
+<p align="center"><img src="docs/demo.gif" width="760" alt="Terminal demo: a photo of an analog clock converted three times — with the Spycher table, then mirrored (the numbers appear reversed), then inverted and rendered with a custom four-character table"></p>
 
 ## Overview
 
@@ -113,3 +113,4 @@ Scala 2.13 · sbt · ScalaTest · scoverage · OOP · GoF design patterns · Jav
 
 Released under the [MIT license](LICENSE).
 The 70-character ramp of the Bourke table comes from [Paul Bourke's character representation of grey scale images](https://paulbourke.net/dataformats/asciiart/).
+Demo photo by [petradr](https://unsplash.com/photos/8hgm6mKK04U) on Unsplash (via [Lorem Picsum](https://picsum.photos)), under the [Unsplash License](https://unsplash.com/license); resized to 90 × 30 for the demo.
